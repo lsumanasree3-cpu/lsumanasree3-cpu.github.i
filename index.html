@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of L Sumana Sree — B.Tech CSE Student, Python Developer, and Aspiring Software Engineer based in India." />
+  <meta name="theme-color" content="#0e0c0b" id="theme-color-meta" />
+  <title>L Sumana Sree — Portfolio</title>
+
+  <!-- Inline theme bootstrap to prevent flash of wrong theme -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("sumana-portfolio-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+          var meta = document.getElementById("theme-color-meta");
+          if (meta) {
+            meta.setAttribute("content", saved === "light" ? "#f6f1ea" : "#0e0c0b");
+          }
+        }
+      } catch (e) {
+        /* localStorage may be unavailable in restricted contexts */
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts: Fraunces (editorial display), Plus Jakarta Sans (UI/body), JetBrains Mono (labels/tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Accessible skip link for keyboard users -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Ambient warm background atmosphere -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grain"></div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="L Sumana Sree — Home">
+        <span class="brand-monogram" aria-hidden="true">LS</span>
+        <span class="brand-text">Sumana Sree<span class="brand-dot" aria-hidden="true">.</span></span>
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link is-active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li data-nav-for="internship" hidden><a href="#internship" class="nav-link">Internship</a></li>
+          <li data-nav-for="certifications" hidden><a href="#certifications" class="nav-link">Certifications</a></li>
+          <li><a href="#contact" class="nav-link nav-link-cta">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Actions: Theme Toggle & Mobile Menu Button -->
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
+          title="Toggle dark / light theme"
+        >
+          <!-- Sun icon (shown in dark mode to switch to light) -->
+          <svg class="icon icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode to switch to dark) -->
+          <svg class="icon icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span class="menu-line" aria-hidden="true"></span>
+          <span class="menu-line" aria-hidden="true"></span>
+          <span class="menu-line" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Home / Hero Section -->
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Based in India</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I’m <span class="text-gradient">L Sumana Sree</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            B.Tech CSE Student <span class="sep" aria-hidden="true">|</span>
+            Python Developer <span class="sep" aria-hidden="true">|</span>
+            Aspiring Software Engineer
+          </p>
+
+          <p class="hero-description">
+            Computer Science Engineering student passionate about building practical software with
+            Python, exploring Artificial Intelligence and Machine Learning, and designing clean
+            backend APIs that solve real-world problems.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Projects</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+
+            <a
+              href="assets/resume.pdf"
+              download="L-Sumana-Sree-Resume.pdf"
+              class="btn btn-secondary"
+              id="resume-download-btn"
+            >
+              <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social links">
+            <a href="mailto:lsumanasree3@gmail.com" class="social-icon-link" aria-label="Send email to lsumanasree3@gmail.com">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/l-sumana-sree-310499456"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon-link"
+              aria-label="LinkedIn profile"
+            >
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+            <a
+              href="https://github.com/lsumanasree3-cpu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon-link"
+              aria-label="GitHub profile"
+            >
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile Photo Card with Initials Fallback -->
+        <div class="hero-visual reveal reveal-delay-1">
+          <div class="portrait-stage">
+            <div class="portrait-ring" aria-hidden="true"></div>
+            <div class="portrait-frame glass-card">
+              <!-- Initials fallback sits behind / replaces image if missing -->
+              <div class="portrait-fallback" id="portrait-fallback" aria-hidden="true">
+                <span class="portrait-initials">LSS</span>
+                <span class="portrait-fallback-label">L Sumana Sree</span>
+              </div>
+              <img
+                src="assets/profile.jpg"
+                alt="Portrait of L Sumana Sree"
+                class="portrait-img"
+                id="portrait-img"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+
+            <!-- Subtle floating focus pill -->
+            <div class="portrait-caption glass-card" aria-hidden="true">
+              <span class="caption-dot"></span>
+              <span>Python &middot; AI / ML &middot; REST APIs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle scroll indicator -->
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About Me section">
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+        <span class="scroll-cue-text">Scroll</span>
+      </a>
+    </section>
+
+    <!-- 2. About Me Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">01</span>
+          <div>
+            <p class="section-kicker">Background</p>
+            <h2 class="section-title">About Me</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative glass-card reveal">
+            <p class="about-lead">
+              I am pursuing a <strong>B.Tech in Computer Science Engineering</strong> with a strong
+              curiosity for turning ideas into dependable software.
+            </p>
+            <p>
+              My core interests sit at the intersection of <strong>Python development</strong>,
+              <strong>Artificial Intelligence</strong>, <strong>Machine Learning</strong>, and
+              modern <strong>software development</strong>. I enjoy working across the problem
+              lifecycle — from structuring backend logic and REST APIs with FastAPI to integrating
+              AI models into useful, user-friendly applications.
+            </p>
+            <p>
+              As an aspiring software engineer, I focus on writing clean, maintainable code,
+              strengthening my computer science fundamentals, and building hands-on projects that
+              deepen my understanding of databases, deep learning frameworks, and collaborative
+              version control with Git and GitHub.
+            </p>
+          </div>
+
+          <!-- Grounded quick-reference summary (strictly verified facts) -->
+          <aside class="about-ledger glass-card reveal reveal-delay-1" aria-label="Quick profile details">
+            <h3 class="ledger-title">At a Glance</h3>
+            <dl class="ledger-list">
+              <div class="ledger-item">
+                <dt>Degree</dt>
+                <dd>B.Tech in CSE</dd>
+              </div>
+              <div class="ledger-item">
+                <dt>Primary Focus</dt>
+                <dd>Python, AI &amp; ML, Software Engineering</dd>
+              </div>
+              <div class="ledger-item">
+                <dt>Backend Stack</dt>
+                <dd>FastAPI, REST APIs, SQL &amp; MySQL</dd>
+              </div>
+              <div class="ledger-item">
+                <dt>Location</dt>
+                <dd>India</dd>
+              </div>
+              <div class="ledger-item">
+                <dt>Core Tools</dt>
+                <dd>Git, GitHub, TensorFlow</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Skills Section (Grouped by Category) -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">02</span>
+          <div>
+            <p class="section-kicker">Technical Toolkit</p>
+            <h2 class="section-title">Skills</h2>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Category: Programming Languages -->
+          <article class="skill-card glass-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <h3 class="skill-category">Programming Languages</h3>
+            </div>
+            <ul class="tag-list">
+              <li class="tag">Python</li>
+              <li class="tag">Java</li>
+              <li class="tag">C</li>
+              <li class="tag">SQL</li>
+            </ul>
+          </article>
+
+          <!-- Category: Web Development -->
+          <article class="skill-card glass-card reveal reveal-delay-1">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="14" x="3" y="4" rx="2"></rect>
+                  <line x1="3" y1="9" x2="21" y2="9"></line>
+                  <line x1="9" y1="18" x2="15" y2="18"></line>
+                </svg>
+              </span>
+              <h3 class="skill-category">Web Technologies</h3>
+            </div>
+            <ul class="tag-list">
+              <li class="tag">HTML</li>
+              <li class="tag">CSS</li>
+              <li class="tag">JavaScript</li>
+            </ul>
+          </article>
+
+          <!-- Category: Backend & Databases -->
+          <article class="skill-card glass-card reveal reveal-delay-2">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+                </svg>
+              </span>
+              <h3 class="skill-category">Backend &amp; Databases</h3>
+            </div>
+            <ul class="tag-list">
+              <li class="tag">FastAPI</li>
+              <li class="tag">REST APIs</li>
+              <li class="tag">MySQL</li>
+            </ul>
+          </article>
+
+          <!-- Category: AI & Machine Learning -->
+          <article class="skill-card glass-card reveal">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"></path>
+                  <path d="M16 14h2a4 4 0 0 1 4 4v2"></path>
+                  <path d="M2 20v-2a4 4 0 0 1 4-4h2"></path>
+                  <circle cx="12" cy="14" r="3"></circle>
+                </svg>
+              </span>
+              <h3 class="skill-category">AI &amp; Machine Learning</h3>
+            </div>
+            <ul class="tag-list">
+              <li class="tag">Machine Learning</li>
+              <li class="tag">Deep Learning</li>
+              <li class="tag">TensorFlow</li>
+            </ul>
+          </article>
+
+          <!-- Category: Developer Tools -->
+          <article class="skill-card glass-card reveal reveal-delay-1">
+            <div class="skill-card-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="6" y1="3" x2="6" y2="15"></line>
+                  <circle cx="18" cy="6" r="3"></circle>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <path d="M18 9a9 9 0 0 1-9 9"></path>
+                </svg>
+              </span>
+              <h3 class="skill-category">Tools &amp; Version Control</h3>
+            </div>
+            <ul class="tag-list">
+              <li class="tag">Git</li>
+              <li class="tag">GitHub</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Projects Section (Rendered from script.js so empty links are cleanly hidden) -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">03</span>
+          <div>
+            <p class="section-kicker">Selected Work</p>
+            <h2 class="section-title">Projects</h2>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Static semantic fallback in case JavaScript is disabled; enhanced cleanly by script.js -->
+          <article class="project-card glass-card reveal">
+            <div class="project-visual project-visual-notes" aria-hidden="true">
+              <div class="visual-grid"></div>
+              <div class="visual-card-mock">
+                <span class="mock-line mock-line-short"></span>
+                <span class="mock-line"></span>
+                <span class="mock-line mock-line-med"></span>
+                <span class="mock-line mock-line-short"></span>
+              </div>
+              <span class="project-number">01</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">AI-Powered Notes Generator</h3>
+              <p class="project-description">
+                A Python application powered by the Gemini API designed to transform input content
+                into structured, easy-to-review study notes.
+              </p>
+              <ul class="tag-list tag-list-compact" aria-label="Technologies used">
+                <li class="tag tag-subtle">Python</li>
+                <li class="tag tag-subtle">Gemini API</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal reveal-delay-1">
+            <div class="project-visual project-visual-resume" aria-hidden="true">
+              <div class="visual-grid"></div>
+              <div class="visual-nodes">
+                <span class="node node-a"></span>
+                <span class="node node-b"></span>
+                <span class="node-connector"></span>
+              </div>
+              <span class="project-number">02</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">AI-Based Resume and Job Matching System</h3>
+              <p class="project-description">
+                A backend-driven system built with Python, FastAPI, SQLAlchemy, and REST APIs to
+                support matching resumes with job descriptions and managing structured data.
+              </p>
+              <ul class="tag-list tag-list-compact" aria-label="Technologies used">
+                <li class="tag tag-subtle">Python</li>
+                <li class="tag tag-subtle">FastAPI</li>
+                <li class="tag tag-subtle">SQLAlchemy</li>
+                <li class="tag tag-subtle">REST APIs</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Education Section -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index">04</span>
+          <div>
+            <p class="section-kicker">Academic Background</p>
+            <h2 class="section-title">Education</h2>
+          </div>
+        </div>
+
+        <div class="education-list" id="education-list">
+          <article class="education-card glass-card reveal">
+            <div class="edu-marker" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div class="edu-content">
+              <div class="edu-header">
+                <h3 class="edu-degree">Bachelor of Technology (B.Tech) in Computer Science Engineering</h3>
+                <!-- Graduation year appears automatically when filled in PORTFOLIO_DATA inside script.js -->
+                <span class="edu-year" id="edu-year" hidden></span>
+              </div>
+              <!-- College name appears automatically when filled in PORTFOLIO_DATA inside script.js -->
+              <p class="edu-institution" id="edu-college" hidden></p>
+              <p class="edu-note">
+                Core focus on programming fundamentals, databases, web technologies, backend
+                development, and artificial intelligence.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Internship Section (Auto-hidden while empty in script.js) -->
+    <section id="internship" class="section" hidden>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index" data-index-for="internship">05</span>
+          <div>
+            <p class="section-kicker">Experience</p>
+            <h2 class="section-title">Internship</h2>
+          </div>
+        </div>
+
+        <div class="timeline" id="internship-list">
+          <!-- Populated automatically from PORTFOLIO_DATA.internships in script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Certifications Section (Auto-hidden while empty in script.js) -->
+    <section id="certifications" class="section" hidden>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index" data-index-for="certifications">06</span>
+          <div>
+            <p class="section-kicker">Credentials</p>
+            <h2 class="section-title">Certifications</h2>
+          </div>
+        </div>
+
+        <div class="certifications-grid" id="certifications-list">
+          <!-- Populated automatically from PORTFOLIO_DATA.certifications in script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index" data-index-for="contact">05</span>
+          <div>
+            <p class="section-kicker">Get in Touch</p>
+            <h2 class="section-title">Contact</h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Contact Details -->
+          <div class="contact-info reveal">
+            <p class="contact-intro">
+              Interested in connecting about software engineering opportunities, internships, or
+              collaborations? Feel free to reach out via email or connect on LinkedIn and GitHub.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-card glass-card">
+                <a href="mailto:lsumanasree3@gmail.com" class="contact-card-link">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                  </span>
+                  <span class="contact-meta">
+                    <span class="contact-label">Email</span>
+                    <span class="contact-value">lsumanasree3@gmail.com</span>
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  id="copy-email-btn"
+                  data-copy="lsumanasree3@gmail.com"
+                  aria-label="Copy email address"
+                  title="Copy email address"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <span class="sr-only">Copy</span>
+                </button>
+              </div>
+
+              <a
+                href="https://www.linkedin.com/in/l-sumana-sree-310499456"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-card contact-card-link glass-card"
+              >
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect width="4" height="12" x="2" y="9"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </span>
+                <span class="contact-meta">
+                  <span class="contact-label">LinkedIn</span>
+                  <span class="contact-value">linkedin.com/in/l-sumana-sree-310499456</span>
+                </span>
+                <svg class="contact-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+
+              <a
+                href="https://github.com/lsumanasree3-cpu"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-card contact-card-link glass-card"
+              >
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                  </svg>
+                </span>
+                <span class="contact-meta">
+                  <span class="contact-label">GitHub</span>
+                  <span class="contact-value">github.com/lsumanasree3-cpu</span>
+                </span>
+                <svg class="contact-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact Form (opens visitor's email client via mailto:) -->
+          <form class="contact-form glass-card reveal reveal-delay-1" id="contact-form" novalidate>
+            <h3 class="form-title">Send a Message</h3>
+            <p class="form-subtitle">
+              Submitting this form opens your default email app with your message pre-filled.
+            </p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sender-name">Your Name</label>
+                <input
+                  type="text"
+                  id="sender-name"
+                  name="name"
+                  placeholder="Enter your name"
+                  autocomplete="name"
+                  aria-describedby="error-name"
+                  required
+                />
+                <span class="field-error" id="error-name" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="sender-email">Your Email</label>
+                <input
+                  type="email"
+                  id="sender-email"
+                  name="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  aria-describedby="error-email"
+                  required
+                />
+                <span class="field-error" id="error-email" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message-subject">Subject</label>
+              <input
+                type="text"
+                id="message-subject"
+                name="subject"
+                placeholder="Opportunity, collaboration, or hello"
+                aria-describedby="error-subject"
+                required
+              />
+              <span class="field-error" id="error-subject" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message-body">Message</label>
+              <textarea
+                id="message-body"
+                name="message"
+                rows="5"
+                placeholder="Write your message here..."
+                aria-describedby="error-message"
+                required
+              ></textarea>
+              <span class="field-error" id="error-message" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                <path d="M22 2 11 13"></path>
+              </svg>
+              <span>Open in Email App</span>
+            </button>
+
+            <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-monogram" aria-hidden="true">LS</span>
+        <p class="footer-copy">
+          &copy; <span id="current-year">2026</span> L Sumana Sree. Built with HTML, CSS &amp; vanilla JavaScript.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="mailto:lsumanasree3@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/l-sumana-sree-310499456" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/lsumanasree3-cpu" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back-to-Top Button -->
+  <button
+    type="button"
+    class="back-to-top"
+    id="back-to-top"
+    aria-label="Back to top"
+    title="Back to top"
+  >
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- Subtle Notification Toast (used for copy feedback / missing resume notice) -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
